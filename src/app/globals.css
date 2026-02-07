@@ -1,0 +1,447 @@
+/* Xero! Perfume Quiz — Global Styles v2.0 */
+/* Fonts loaded via next/font/google in layout.tsx — no @import needed */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Primary Colors - Spec v1.0 */
+    --color-xeroso-orange: #FF6B35;
+    --color-xeroso-orange-dark: #E55A2B;
+    --color-xeroso-amber: #D4A574;
+    --color-xeroso-gray: #2C3E50;
+    --color-xeroso-green: #4ECDC4;
+
+    /* Neutrals */
+    --color-cream-warm: #FFF8E7;
+    --color-charcoal: #1A1A1A;
+    --color-white: #FFFFFF;
+    --color-gray-soft: #E8E8E8;
+
+    /* Spacing (8px grid) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+
+    /* Border Radius - Spec v1.0 */
+    --radius-button: 24px;
+    --radius-card-primary: 16px;
+    --radius-card-secondary: 12px;
+    --radius-input: 8px;
+
+    /* Shadows - Spec v1.0 */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-highlight: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-interaction: 0 12px 32px rgba(0, 0, 0, 0.16);
+    --shadow-orange: 0 4px 12px rgba(255, 107, 53, 0.3);
+
+    /* Accessibility */
+    --min-button-height: 48px;
+    --min-touch-area: 48px;
+
+    /* === LIQUID GLASS SYSTEM === */
+    --glass-blur: 20px;
+    --glass-saturation: 180%;
+    --glass-bg-light: rgba(255, 255, 255, 0.65);
+    --glass-bg-medium: rgba(255, 255, 255, 0.45);
+    --glass-bg-dark: rgba(26, 26, 26, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --glass-border-dark: rgba(255, 255, 255, 0.15);
+    --glass-highlight: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-inter), 'Inter', sans-serif;
+    color: var(--color-xeroso-gray);
+    background: var(--color-cream-warm);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    color: var(--color-charcoal);
+    font-weight: 700;
+}
+
+/* =============================== */
+/*   LIQUID GLASS MATERIALS        */
+/* =============================== */
+
+.glass {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 0 var(--glass-highlight);
+}
+
+.glass-thin {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-thick {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-dark {
+    background: var(--glass-bg-dark);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    border: 1px solid var(--glass-border-dark);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* =============================== */
+/*   COMPONENT CLASSES             */
+/* =============================== */
+
+@layer components {
+    .btn-primary {
+        @apply font-poppins font-bold text-base text-white;
+        @apply rounded-button h-[48px] px-8;
+        @apply transition-all duration-300;
+        @apply hover:scale-[1.02] hover:shadow-interaction;
+        @apply active:scale-[0.98];
+        @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+        background: linear-gradient(135deg, #FF6B35 0%, #E55A2B 100%);
+        box-shadow:
+            0 4px 12px rgba(255, 107, 53, 0.3),
+            0 1px 3px rgba(0, 0, 0, 0.08);
+        min-height: var(--min-button-height);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent
+        );
+        transition: left 0.6s ease;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+    .btn-secondary {
+        @apply bg-white border border-gray-soft text-charcoal;
+        @apply font-poppins font-semibold text-base;
+        @apply rounded-button h-14 px-8;
+        @apply shadow-card;
+        @apply transition-all duration-200;
+        @apply hover:bg-gray-soft;
+        @apply active:scale-[0.98];
+    }
+
+    .option-card {
+        @apply bg-white rounded-card-primary p-4;
+        @apply transition-all duration-300 cursor-pointer;
+        @apply hover:scale-[1.02];
+        border: 1.5px solid var(--color-gray-soft);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        position: relative;
+    }
+
+    .option-card:hover {
+        border-color: rgba(255, 107, 53, 0.2);
+        box-shadow:
+            0 4px 16px rgba(0, 0, 0, 0.06),
+            0 0 0 1px rgba(255, 107, 53, 0.08);
+    }
+
+    .option-card.selected {
+        border: 2.5px solid var(--color-xeroso-orange);
+        background: linear-gradient(135deg, #FFF8E7 0%, #FFFBF3 100%);
+        box-shadow:
+            0 4px 16px rgba(255, 107, 53, 0.12),
+            0 0 0 4px rgba(255, 107, 53, 0.06);
+    }
+
+    .option-card.selected::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 20px;
+        background: radial-gradient(
+            ellipse at center,
+            rgba(255, 107, 53, 0.08) 0%,
+            transparent 70%
+        );
+        pointer-events: none;
+        z-index: -1;
+        animation: glowPulse 2.5s ease-in-out infinite;
+    }
+
+    .input-field {
+        @apply w-full px-5 py-3 rounded-input border border-gray-soft;
+        @apply font-inter text-lg text-charcoal bg-white;
+        @apply shadow-card;
+        @apply transition-all duration-200;
+        @apply focus:outline-none focus:border-xeroso-orange focus:ring-4 focus:ring-xeroso-orange/10;
+        @apply placeholder:text-gray-300;
+    }
+
+    .progress-bar {
+        @apply h-2.5 rounded-full overflow-hidden;
+        background: rgba(0, 0, 0, 0.04);
+    }
+
+    .progress-fill {
+        @apply h-full rounded-full;
+        background: linear-gradient(90deg, #FF6B35, #F59E4A, #D4A574);
+        background-size: 200% 100%;
+        @apply transition-all duration-700 ease-out;
+        position: relative;
+        animation: shimmerProgress 2s linear infinite;
+    }
+
+    .progress-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 8px;
+        height: 100%;
+        border-radius: 50%;
+        background: white;
+        box-shadow: 0 0 6px rgba(255, 107, 53, 0.4);
+        opacity: 0.7;
+    }
+}
+
+/* =============================== */
+/*   KEYFRAME ANIMATIONS           */
+/* =============================== */
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes shimmerProgress {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =============================== */
+/*   UTILITY ANIMATION CLASSES     */
+/* =============================== */
+
+.animate-slide-in-right { animation: slideInRight 0.3s ease; }
+.animate-slide-in-left { animation: slideInLeft 0.3s ease; }
+.animate-fade-in { animation: fadeIn 0.3s ease; }
+.animate-fade-in-up { animation: fadeInUp 0.5s ease-out; }
+.animate-pulse-slow { animation: pulse 2s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-glow-pulse { animation: glowPulse 2.5s ease-in-out infinite; }
+.animate-sparkle { animation: sparkle 1.5s ease-in-out infinite; }
+.animate-slide-up { animation: slideUp 0.5s ease-out; }
+.animate-spin-slow { animation: spinSlow 12s linear infinite; }
+.animate-breathe { animation: breathe 3s ease-in-out infinite; }
+.animate-bounce-in { animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.animate-gradient { animation: gradientShift 3s ease infinite; background-size: 200% 200%; }
+
+/* Spring easing for JS animations */
+.spring-enter {
+    animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =============================== */
+/*   ACCESSIBILITY                 */
+/* =============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .progress-fill {
+        animation: none;
+    }
+
+    .option-card.selected::after {
+        animation: none;
+        opacity: 0.5;
+    }
+
+    .btn-primary::before {
+        display: none;
+    }
+}
+
+/* =============================== */
+/*   iOS SAFE AREA                 */
+/* =============================== */
+
+.safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* =============================== */
+/*   SCROLLBAR + SELECTION         */
+/* =============================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::selection {
+    background: rgba(255, 107, 53, 0.15);
+    color: var(--color-charcoal);
+}
+
+/* =============================== */
+/*   STAGGER ANIMATION DELAYS      */
+/* =============================== */
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
